@@ -30,7 +30,7 @@ cargo install --locked modrinthctl
 Or from a checkout of [the repository](https://github.com/Aspenini/modrinthctl):
 
 ```sh
-cargo install --locked --path crates/modrinthctl
+cargo install --locked --path .
 ```
 
 ### Shell completion
@@ -224,15 +224,16 @@ edits are documented by Modrinth but not implemented in this version.
 
 ## Rust library
 
-The API client is a separate crate without any command-line code:
+The API client is also a library, separate from the command-line code. Disable the default features
+to leave out the dependencies of the program:
 
 ```toml
 [dependencies]
-modrinthctl-api = "0.1.0"
+modrinthctl = { version = "0.1.0", default-features = false }
 ```
 
 ```rust
-let client = modrinthctl_api::Client::builder("my-tool/1.0.0").build()?;
+let client = modrinthctl::Client::builder("my-tool/1.0.0").build()?;
 let project = client.get_project("sodium").await?;
 ```
 
@@ -243,13 +244,13 @@ It includes the retry rules, the dry-run mode and typed errors described in the
 
 ```sh
 cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
 The tests run against a local mock server. They never contact Modrinth and never touch your
 credential store. After changing a command, update its documentation with
-`UPDATE_DOCS=1 cargo test -p modrinthctl command_reference`.
+`UPDATE_DOCS=1 cargo test command_reference`.
 
 ## License
 

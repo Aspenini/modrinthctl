@@ -89,7 +89,7 @@ pub struct Global {
     #[arg(long, global = true)]
     pub no_interactive: bool,
     /// API base URL, for example https://staging-api.modrinth.com/v2
-    #[arg(long, global = true, env = "MODRINTH_API_URL", value_name = "URL", default_value = modrinthctl_api::PRODUCTION_URL)]
+    #[arg(long, global = true, env = "MODRINTH_API_URL", value_name = "URL", default_value = modrinthctl::PRODUCTION_URL)]
     pub api_url: String,
     /// Time limit for ordinary requests, in seconds
     #[arg(long, global = true, value_name = "SECONDS", default_value_t = 30, value_parser = clap::value_parser!(u64).range(1..))]
@@ -883,7 +883,7 @@ mod tests {
         );
         out.extend(command.get_arguments().map(argument));
         describe(&command, "modrinthctl", &mut out);
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/commands.md");
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/docs/commands.md");
         if std::env::var_os("UPDATE_DOCS").is_some() {
             std::fs::write(path, &out).unwrap();
         }

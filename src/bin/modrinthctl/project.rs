@@ -1,6 +1,6 @@
 use crate::cli::{Links, ProjectCommand, ProjectCreateArgs, ProjectEditArgs, SearchArgs};
 use crate::ctx::*;
-use modrinthctl_api::{
+use modrinthctl::{
     DonationUrl, FilePart, MAX_ICON_BYTES, MAX_SEARCH_LIMIT, Project, ProjectCreate, ProjectEdit,
     SearchQuery,
 };

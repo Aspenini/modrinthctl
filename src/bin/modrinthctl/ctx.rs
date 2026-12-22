@@ -1,6 +1,6 @@
 //! Shared command context, output and errors.
 
-use modrinthctl_api::{Client, Error};
+use modrinthctl::{Client, Error};
 use serde_json::{Value, json};
 use std::cell::RefCell;
 use std::io::{IsTerminal, Write};
@@ -322,7 +322,7 @@ pub fn text_or_file(text: Option<String>, file: Option<&Path>) -> Result<Option<
 /// Reads an image and checks the documented type and size limits.
 pub fn read_image(path: &Path, max: u64) -> Result<(String, Vec<u8>)> {
     let ext = extension(path);
-    if modrinthctl_api::image_content_type(&ext).is_none() {
+    if modrinthctl::image_content_type(&ext).is_none() {
         return Err(CliError::invalid(format!(
             "{}: unsupported image type; use png, jpg, jpeg, bmp, gif, webp, svg, svgz or rgb",
             path.display()

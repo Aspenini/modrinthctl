@@ -1,23 +1,49 @@
-[workspace]
-resolver = "3"
-members = ["crates/modrinthctl-api", "crates/modrinthctl"]
-
-[workspace.package]
+[package]
+name = "modrinthctl"
+description = "Unofficial command-line interface and Rust client for managing Modrinth projects"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
 authors = ["Aspenini"]
 repository = "https://github.com/Aspenini/modrinthctl"
+keywords = ["modrinth", "minecraft", "cli", "publishing"]
+categories = ["command-line-utilities", "api-bindings"]
 
-[workspace.dependencies]
-modrinthctl-api = { path = "crates/modrinthctl-api", version = "0.1.0" }
+[features]
+default = ["cli"]
+# The command-line program. Disable default features to use only the library.
+cli = ["dep:clap", "dep:clap_complete", "dep:keyring", "dep:rpassword", "dep:toml", "tokio/rt"]
+
+[[bin]]
+name = "modrinthctl"
+path = "src/bin/modrinthctl/main.rs"
+required-features = ["cli"]
+# The library has the same name, and its documentation is the useful one.
+doc = false
+
+[[test]]
+name = "cli"
+required-features = ["cli"]
+
+[dependencies]
+bytes = "1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "multipart", "system-proxy"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
-tokio = { version = "1", features = ["rt", "time"] }
-wiremock = "0.6"
+tokio = { version = "1", features = ["time"] }
+
+clap = { version = "4", features = ["derive", "env", "wrap_help"], optional = true }
+clap_complete = { version = "4", optional = true }
+keyring = { version = "4", optional = true }
+rpassword = { version = "7", optional = true }
+toml = { version = "1", optional = true }
+
+[dev-dependencies]
 tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
 
 [profile.release]
 lto = "thin"

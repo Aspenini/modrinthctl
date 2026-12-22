@@ -1,10 +1,11 @@
 //! Unofficial Rust client for the documented [Modrinth v2 API](https://docs.modrinth.com/api/).
 //!
-//! The crate is independent of the `modrinthctl` command line and has no terminal I/O.
+//! The library is separate from the `modrinthctl` program and has no terminal I/O. To use it without
+//! the program's dependencies, disable the default features.
 //!
 //! ```no_run
-//! # async fn run() -> Result<(), modrinthctl_api::Error> {
-//! use modrinthctl_api::Client;
+//! # async fn run() -> Result<(), modrinthctl::Error> {
+//! use modrinthctl::Client;
 //!
 //! let client = Client::builder("my-tool/1.0.0").build()?;
 //! let project = client.get_project("sodium").await?;

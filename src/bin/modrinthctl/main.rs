@@ -10,7 +10,7 @@ mod version;
 use clap::{CommandFactory, Parser};
 use cli::{Cli, Command, Global};
 use ctx::{CliError, Ctx, Kind, Output, eprint_line, print_line};
-use modrinthctl_api::{Client, Error, Event, Token};
+use modrinthctl::{Client, Error, Event, Token};
 use serde_json::{Value, json};
 use std::cell::RefCell;
 use std::process::ExitCode;
@@ -164,7 +164,7 @@ async fn dispatch(ctx: &Ctx, command: Command, global: &Global) -> ctx::Result<O
     }
 }
 
-fn plan_output(ctx: &Ctx, planned: &[modrinthctl_api::PlannedRequest]) -> Output {
+fn plan_output(ctx: &Ctx, planned: &[modrinthctl::PlannedRequest]) -> Output {
     if !ctx.client.has_token() {
         ctx.warn("no token is configured; the real command needs one");
     }

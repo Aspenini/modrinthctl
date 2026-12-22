@@ -1,6 +1,6 @@
 use crate::cli::AuthCommand;
 use crate::ctx::{CliError, Ctx, Kind, Output, Result};
-use modrinthctl_api::{Error, Token, User};
+use modrinthctl::{Error, Token, User};
 use serde_json::json;
 use std::io::Read;
 
@@ -64,7 +64,7 @@ fn user_json(user: &User) -> serde_json::Value {
 pub async fn run(
     ctx: &Ctx,
     command: AuthCommand,
-    client_with: impl Fn(Token) -> Result<modrinthctl_api::Client>,
+    client_with: impl Fn(Token) -> Result<modrinthctl::Client>,
 ) -> Result<Output> {
     match command {
         AuthCommand::Login {

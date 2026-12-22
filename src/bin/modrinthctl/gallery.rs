@@ -1,6 +1,6 @@
 use crate::cli::GalleryCommand;
 use crate::ctx::*;
-use modrinthctl_api::{GalleryEdit, GalleryImage, GalleryUpload, MAX_GALLERY_BYTES, Project};
+use modrinthctl::{GalleryEdit, GalleryImage, GalleryUpload, MAX_GALLERY_BYTES, Project};
 use serde_json::json;
 use std::collections::HashSet;
 

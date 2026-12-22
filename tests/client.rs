@@ -1,6 +1,6 @@
 //! Tests of the client against a local mock server. Nothing here contacts Modrinth.
 
-use modrinthctl_api::*;
+use modrinthctl::*;
 use serde_json::json;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;

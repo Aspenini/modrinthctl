@@ -1,7 +1,7 @@
 use crate::cli::*;
 use crate::config;
 use crate::ctx::*;
-use modrinthctl_api::{
+use modrinthctl::{
     Dependency, FilePart, FileTypeEdit, Version, VersionCreate, VersionEdit, VersionFile,
     VersionFilter,
 };

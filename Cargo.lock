@@ -1287,30 +1287,18 @@ dependencies = [
 name = "modrinthctl"
 version = "0.1.0"
 dependencies = [
+ "bytes",
  "clap",
  "clap_complete",
  "keyring",
- "modrinthctl-api",
- "rpassword",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "toml",
- "wiremock",
-]
-
-[[package]]
-name = "modrinthctl-api"
-version = "0.1.0"
-dependencies = [
- "bytes",
  "reqwest",
+ "rpassword",
  "serde",
  "serde_json",
  "sha2",
  "tempfile",
  "tokio",
+ "toml",
  "wiremock",
 ]
 

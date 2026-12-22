@@ -794,7 +794,7 @@ async fn download_verifies_hashes_and_keeps_existing_files() {
     assert!(files_in(&env.dir.path().join("out")).is_empty());
     assert_eq!(env.run(&["version", "download", "EVIL"]).code, 3);
 
-    let good = modrinthctl_api::sha512_hex(b"ZIP");
+    let good = modrinthctl::sha512_hex(b"ZIP");
     env.get("/v2/version/GOOD", with_file(&env, "demo.zip", &good))
         .await;
     let args = ["version", "download", "GOOD", "-o", "out"];
@@ -885,7 +885,7 @@ async fn team_commands_resolve_ids() {
 #[tokio::test]
 async fn file_lookup_hashes_local_files() {
     let env = Env::with_basics().await;
-    let hash = modrinthctl_api::sha512_hex(b"ZIP");
+    let hash = modrinthctl::sha512_hex(b"ZIP");
     let found = json!({hash.clone(): version("1.0.0")});
     let response = ResponseTemplate::new(200).set_body_json(found);
     env.on("POST", "/v2/version_files", response, Some(2)).await;

@@ -3,7 +3,7 @@
 use crate::cli::{FileCommand, TagCommand, TeamCommand, UserCommand};
 use crate::ctx::*;
 use crate::project::project_list;
-use modrinthctl_api::{NamedTag, PERMISSIONS, TeamMember, TeamMemberEdit, Version};
+use modrinthctl::{NamedTag, PERMISSIONS, TeamMember, TeamMemberEdit, Version};
 use serde_json::json;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -202,7 +202,7 @@ fn hash_inputs(inputs: Vec<String>) -> Result<Vec<HashInput>> {
                 "'{input}' is neither a file nor a SHA-1 or SHA-512 hash"
             )));
         }
-        let hash = modrinthctl_api::sha512_hex(&read_file(path)?);
+        let hash = modrinthctl::sha512_hex(&read_file(path)?);
         Ok(HashInput {
             input,
             hash,
