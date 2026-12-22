@@ -146,8 +146,7 @@ jobs:
       - uses: actions/checkout@v7
       # Build your project here.
       - name: Install modrinthctl
-        # Replace OWNER with the owner of the modrinthctl repository.
-        run: cargo install --locked --git https://github.com/OWNER/modrinthctl --tag v0.1.0 modrinthctl
+        run: cargo install --locked modrinthctl --version 0.1.0
       - name: Publish
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}

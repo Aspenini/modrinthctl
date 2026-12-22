@@ -7,6 +7,8 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT"
+authors = ["Aspenini"]
+repository = "https://github.com/Aspenini/modrinthctl"
 
 [workspace.dependencies]
 modrinthctl-api = { path = "crates/modrinthctl-api", version = "0.1.0" }

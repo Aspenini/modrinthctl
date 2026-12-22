@@ -21,7 +21,13 @@ https://modrinth.com/project/AABBCCDD/version/IIJJKKLL
 
 ## Installation
 
-With [Rust](https://rustup.rs) 1.88 or later, from a checkout of this repository:
+With [Rust](https://rustup.rs) 1.88 or later:
+
+```sh
+cargo install --locked modrinthctl
+```
+
+Or from a checkout of [the repository](https://github.com/Aspenini/modrinthctl):
 
 ```sh
 cargo install --locked --path crates/modrinthctl
@@ -222,7 +228,7 @@ The API client is a separate crate without any command-line code:
 
 ```toml
 [dependencies]
-modrinthctl-api = { path = "crates/modrinthctl-api" }
+modrinthctl-api = "0.1.0"
 ```
 
 ```rust
