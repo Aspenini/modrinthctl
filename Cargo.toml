@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/modrinthctl-api", "crates/modrinthctl"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+modrinthctl-api = { path = "crates/modrinthctl-api", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tokio = { version = "1", features = ["rt", "time"] }
+wiremock = "0.6"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
