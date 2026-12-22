@@ -27,9 +27,6 @@ With [Rust](https://rustup.rs) 1.88 or later, from a checkout of this repository
 cargo install --locked --path crates/modrinthctl
 ```
 
-If the repository has published releases, you can instead download the archive for your platform,
-check it against `SHA256SUMS`, and put `modrinthctl` in a directory on your `PATH`.
-
 ### Shell completion
 
 ```sh
@@ -247,10 +244,6 @@ cargo test --workspace
 The tests run against a local mock server. They never contact Modrinth and never touch your
 credential store. After changing a command, update its documentation with
 `UPDATE_DOCS=1 cargo test -p modrinthctl command_reference`.
-
-To release, set the version in `Cargo.toml` and push a matching tag such as `v0.1.0`. The
-[release workflow](.github/workflows/release.yml) tests and builds all platforms and creates a draft
-GitHub release for you to review.
 
 ## License
 
